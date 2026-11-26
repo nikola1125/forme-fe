@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AsSeenOnRouteImport } from './routes/as-seen-on'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as CollectionRouteImport } from './routes/collection'
+import { Route as Intro1RouteImport } from './routes/intro1'
 import { Route as DressSlugRouteImport } from './routes/dress.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const CollectionRoute = CollectionRouteImport.update({
   path: '/collection',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Intro1Route = Intro1RouteImport.update({
+  id: '/intro1',
+  path: '/intro1',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DressSlugRoute = DressSlugRouteImport.update({
   id: '/dress/$slug',
   path: '/dress/$slug',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/as-seen-on': typeof AsSeenOnRoute
   '/booking': typeof BookingRoute
   '/collection': typeof CollectionRoute
+  '/intro1': typeof Intro1Route
   '/dress/$slug': typeof DressSlugRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/as-seen-on': typeof AsSeenOnRoute
   '/booking': typeof BookingRoute
   '/collection': typeof CollectionRoute
+  '/intro1': typeof Intro1Route
   '/dress/$slug': typeof DressSlugRoute
 }
 export interface FileRoutesById {
@@ -70,15 +78,28 @@ export interface FileRoutesById {
   '/as-seen-on': typeof AsSeenOnRoute
   '/booking': typeof BookingRoute
   '/collection': typeof CollectionRoute
+  '/intro1': typeof Intro1Route
   '/dress/$slug': typeof DressSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/as-seen-on' | '/booking' | '/collection' | '/dress/$slug'
+    | '/'
+    | '/about'
+    | '/as-seen-on'
+    | '/booking'
+    | '/collection'
+    | '/intro1'
+    | '/dress/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/about' | '/as-seen-on' | '/booking' | '/collection' | '/dress/$slug'
+    | '/'
+    | '/about'
+    | '/as-seen-on'
+    | '/booking'
+    | '/collection'
+    | '/intro1'
+    | '/dress/$slug'
   id:
     | '__root__'
     | '/'
@@ -86,6 +107,7 @@ export interface FileRouteTypes {
     | '/as-seen-on'
     | '/booking'
     | '/collection'
+    | '/intro1'
     | '/dress/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -95,6 +117,7 @@ export interface RootRouteChildren {
   AsSeenOnRoute: typeof AsSeenOnRoute
   BookingRoute: typeof BookingRoute
   CollectionRoute: typeof CollectionRoute
+  Intro1Route: typeof Intro1Route
   DressSlugRoute: typeof DressSlugRoute
 }
 
@@ -135,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/intro1': {
+      id: '/intro1'
+      path: '/intro1'
+      fullPath: '/intro1'
+      preLoaderRoute: typeof Intro1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dress/$slug': {
       id: '/dress/$slug'
       path: '/dress/$slug'
@@ -151,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   AsSeenOnRoute: AsSeenOnRoute,
   BookingRoute: BookingRoute,
   CollectionRoute: CollectionRoute,
+  Intro1Route: Intro1Route,
   DressSlugRoute: DressSlugRoute,
 }
 export const routeTree = rootRouteImport
